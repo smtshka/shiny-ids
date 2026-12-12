@@ -1,39 +1,15 @@
-# ���⥪��� Shiny IDS
+# Архитектура / Architecture
 
-## �������� ��ࠡ�⪨
+## Русский
 
-1. ��墠� ����⮢ � ����䥩� �१ AF_PACKET ���� �⥭�� pcap.
-2. ������ L2-L4: Ethernet, VLAN, IPv4/IPv6, TCP/UDP/ICMP.
-3. �ਢ離� ��⮪� � ������ ��થ�� ��� ��饣� ���ﭨ� ����� ��થࠬ�.
-4. TCP reassembly � ��ࠡ�⪮� ���浪� ᥣ���⮢, ��࠭��権 � ��४��⨩.
-5. ��।������ �ਪ������� ��⮪��� �� ᮤ�ন����, � �� ⮫쪮 �� ������ ����.
-6. �஢�ઠ �ࠢ�� �� ���室�饬 ᮡ�⨨: packet, stream, http.request, dns.query, tls.client_hello ��� flow.end.
-7. ��ନ஢���� ����� �, ��� ���������� ����⢨�, ���������� ���筨�� �� �६���� ����� nftables.
+Концептуальный конвейер обработки трафика: захват пакетов, разбор L2–L4, учёт потоков, сборка TCP, определение прикладного протокола, проверка правил и формирование событий. Предусмотрена интеграция с nftables для IPS.
 
-## ��� �ࠢ��
+Язык правил использует типизированные поля, логические выражения и проверку доступности полей для соответствующего события.
 
-���� �몠 - ��࠭��� �ਢ��� �⥢��� ᯥ樠����� ���� � �������, �� �������� ������� �஢���:
+## English
 
-- ���� ���� `ip.src`, `tcp.port`, `http.request.uri`, `tls.handshake.extensions_server_name`;
-- �����᪨� ������� `&&`, `||`, `!`;
-- �ࠢ�����, ᯨ᪨, ���������, ॣ���� ��ࠦ����;
-- �㭪樨 `urldecode`, `b64decode`, `htmldecode`, `normalize_path`, `lower`, `entropy`;
-- ������� ࠧ��஢ � �६���: `50MB`, `5m`;
-- �஢�ઠ ⨯��, ����⢮����� ����� � ����㯭��� ���� � ��࠭��� ᮡ�⨨ �� ����᪠ ᥭ��.
+The conceptual processing pipeline consists of packet capture, L2–L4 parsing, flow tracking, TCP reassembly, application protocol parsing, rule evaluation and alert generation. IPS integration with nftables is described in the case study.
 
-## ���室� � �����㦥���
+The rule language uses typed fields, logical expressions and event-specific field validation.
 
-| ���室 | �ਬ�� |
-|---|---|
-| ��������� | SQLi, XSS, Log4Shell, shellcode |
-| �������� ��⮪��� | LAND, ������� TCP-䫠��, ���䫨����騥 ��४���� |
-| ����⨪� | ��᮪�� ���ய�� ICMP payload |
-| ��������� ��⮪� | ���� � ���ࠢ����� ��।�� �� exfiltration |
-| �⯥�⪨ | SNI, JA3, user-agent, SSH banner |
-
-ML � �।�⠢������ ���⨯� �� �ᯮ������.
-
-## ��࠭�祭�� �㡫�筮� ���ᨨ
-
-�㡫��� ९����਩ ᮤ�ন� �१���樮��� case study, �� �� ��室�� ��� ᥭ��. ���⮬� ���⥪����, ���� � ������⥫� �ந�����⥫쭮�� ����� ������, �� ����� ������ᨬ� ���ந����� ⮫쪮 �� ᮤ�ন���� �⮣� ९������.
-
+The public case study does not contain sensor source code. Architecture and performance claims cannot be independently reproduced from this repository alone.
