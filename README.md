@@ -1,56 +1,21 @@
 # Shiny IDS
 
-�㡫��� case study ���⨯� IDS/IPS �� Rust � ⨯���஢���� �몮� �ࠢ��, ������� � display-䨫��ࠬ Wireshark.
+[Русский](#русский) · [English](#english)
 
-> � ९����ਨ ��㡫������� ���ࠪ⨢��� �१����� �஥��. ��室�� ��� ᥭ�� �� �室�� � ��� �㡫���� �����.
+## Русский
 
-## ����
+Командный учебный проект: прототип IDS/IPS на Rust с типизированным языком правил и синтаксисом, близким к фильтрам Wireshark.
 
-Shiny IDS ��᫥���, ��� ᤥ���� �ࠢ��� �����㦥��� �⠪ ����, ����⭥� � ������᭥� ��� �஢�ન:
+В презентации описаны обработка сетевого трафика, сборка TCP-потоков, анализ HTTP/DNS/TLS/SSH, проверка правил и интеграция с nftables.
 
-```text
-alert web.sqli high "SQL injection"
-http.request.uri ~ /union\s+(all\s+)?select/i
-```
+- [Презентация](index.html)
+- [Архитектура](docs/architecture.md)
+- [Авторство](NOTICE.md)
 
-����� ���浪� ����ᨬ�� ��権 �ᯮ������� ��ࠦ����, ⨯�, � �������� � ����, ������� �� Wireshark.
+LLM использовались при подготовке проекта и презентационных материалов. Встроенное машинное обучение в прототипе не заявлено. Публичный репозиторий содержит описание проекта, а не исходный код сенсора.
 
-## �� �������� � case study
+## English
 
-- ������஢���� Ethernet/VLAN/IPv4/IPv6/TCP/UDP/ICMP ��� ����஢����;
-- ᡮઠ TCP-��⮪��, ��࠭��樨 � ��४�뢠�騥�� ᥣ�����;
-- ��⮪��� HTTP/1, DNS, TLS ClientHello � SSH;
-- ��⮬���᪨� �롮� ᮡ��� ��� �ࠢ���;
-- �������⨪� �訡�� � 䠩���, ��ப��, �������� � ���᪠���� ����;
-- ������ ���� ���ࠫ�� �१ SIMD Teddy ��� Aho-Corasick;
-- IPS-०�� � �६����� �����஢��� ���筨�� �१ nftables;
-- �業�ਨ SQLi, XSS, traversal, Log4Shell, Shellshock, reverse shell, C2/TLS � ICMP-�㭭���.
+Team IDS/IPS prototype case study in Rust, featuring a typed rule language inspired by Wireshark filters. The presentation describes traffic processing, TCP reassembly, protocol parsing, rule evaluation and nftables integration.
 
-## ���⥪���
-
-```mermaid
-flowchart LR
-    A[��墠� ��䨪�] --> B[������� L2-L4]
-    B --> C[��⮪� � TCP reassembly]
-    C --> D[HTTP / DNS / TLS / SSH]
-    D --> E[��������� � ������ �ࠢ��]
-    E --> F[������]
-    E --> G[nftables / IPS]
-```
-
-���஡����: [docs/architecture.md](docs/architecture.md).
-
-## ����������
-
-��ன� [index.html](index.html) �����쭮 � ᮢ६����� ��㧥�. ����� - 19 ᫠���� � �ਬ�ࠬ� �ࠢ��, ���⥪��ன, ����-�業��ﬨ � ����७�ﬨ ���⨯�.
-
-��᫠ �� �१���樨 �⭮����� � �����⭮�� ���⨯� � 㪠������� ��⮢��� �⥭��: ����� � Intel i5-1035G1, ���� 䨧��᪨� ��. ��� ��室���� ���� � ����୮�� �ண��� �� ᫥��� ���ਭ����� ��� १����� ����᪮�� ��ᯥਬ���, � �� ������ᨬ� benchmark.
-
-## ���� LLM
-
-�� �����⮢�� �஥�� � �१���樮���� ���ਠ��� �ᯮ�짮����� LLM-�����㬥��. ���⥪���� �襭��, �஢�ઠ �ࠢ��, ��⮢� �業�ਨ � 䨭��쭠� �業�� १���� ��⠢����� �� ���ࠬ�. �� LLM-assisted �஥��, � �� ��⮬���᪨ ᣥ���஢���� � ���஢�७�� ���䠪�.
-
-## ����� � ��ਡ���
-
-�஥�� �।�⠢��� �⥯���� ����મ�� � �������� ���楢�. ���஡��� ��ਡ��� - � [NOTICE.md](NOTICE.md).
-
+LLM tools assisted project development and presentation preparation. The public repository contains a case study, not the sensor source code. Performance claims in the presentation have not been independently reproduced.
