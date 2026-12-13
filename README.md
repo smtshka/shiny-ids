@@ -4,7 +4,7 @@
 
 ## Русский
 
-Учебный проект IDS/IPS на Rust. Основная идея — типизированный язык правил с синтаксисом, похожим на фильтры Wireshark.
+Проект IDS/IPS на Rust, подготовленный для хакатона. Основная идея — типизированный язык правил с синтаксисом, похожим на фильтры Wireshark.
 
 В презентации разобраны обработка трафика, сборка TCP-потоков, анализ прикладных протоколов, проверка правил и интеграция с nftables.
 
@@ -16,6 +16,6 @@
 
 ## English
 
-Educational Rust IDS/IPS prototype with a typed rule language inspired by Wireshark filters. The presentation covers traffic processing, TCP reassembly, protocol parsing, rule evaluation and nftables integration.
+Rust IDS/IPS prototype developed for a hackathon with a typed rule language inspired by Wireshark filters. The presentation covers traffic processing, TCP reassembly, protocol parsing, rule evaluation and nftables integration.
 
 LLM tools assisted development and presentation. Source code is not public; performance claims have not been independently reproduced.
