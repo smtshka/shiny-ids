@@ -4,7 +4,8 @@
 
 В презентации разобраны обработка трафика, сборка TCP-потоков, анализ прикладных протоколов, проверка правил и интеграция с nftables.
 
-- [Презентация](index.html)
+- [Читаемый обзор проекта](https://smtshka.github.io/shiny-ids/)
+- [Архив презентации с повреждённой кодировкой](https://github.com/smtshka/shiny-ids/blob/9ee4f5d61717a7167a317fcfdee490c2bff51854/index.html)
 - [Архитектура](docs/architecture.md)
 - [Авторство](NOTICE.md)
 
